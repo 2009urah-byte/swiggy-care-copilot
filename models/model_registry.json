@@ -1,0 +1,14 @@
+{
+    "model_v1": {
+        "file": "model_v1.pkl",
+        "description": "Best untuned baseline Logistic Regression pipeline"
+    },
+    "model_v2": {
+        "file": "model_v2.pkl",
+        "description": "Champion Logistic Regression with threshold metadata",
+        "risk_threshold": 0.5,
+        "cv_roc_auc": 0.7608,
+        "test_roc_auc": 0.7932,
+        "threshold_business_cost_inr": 5910
+    }
+}
