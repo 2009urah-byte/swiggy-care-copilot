@@ -79,7 +79,7 @@ def predict_refund_risk(order_id):
     engineered = features.build_features(order)
 
     bundle = predict.load_model(str(ROOT / "models/model_v2.pkl"))
-    result = predict.predict_one(engineered, bundle)
+    result = predict.predict_one(order.iloc[0].to_dict())
 
     return {
         "order_id": order_id,
