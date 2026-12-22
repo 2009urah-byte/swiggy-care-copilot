@@ -188,3 +188,12 @@ The two in-scope errors are retrieval-ranking errors: the late-delivery query re
 6. Fine-tuning is more appropriate for learning patterns from labelled examples than for keeping changing policy facts current.
 7. In Part C, the trained ticket-classification model is better than retrieval for assigning a support ticket to one of the six predefined categories.
 8. It learns category patterns from labelled tickets, whereas policy retrieval finds relevant handbook passages rather than learning a classification boundary.
+
+
+## Final evaluation summary
+
+The retrieval evaluation covered 15 queries, including 12 in-scope policy questions and 3 out-of-scope questions. The selected minimum score threshold was 0.20717820494061434.
+
+The system returned the correct policy ID for 10 of 12 in-scope queries, correctly refused all 3 out-of-scope queries, and wrongly refused none of the in-scope queries. The two incorrect policy rankings are documented above and remain known limitations.
+
+The care agent uses retrieved policy content and source IDs to ground customer-facing answers. Policy updates can be incorporated by updating the handbook and rebuilding the retrieval store, without fine-tuning the language model.
