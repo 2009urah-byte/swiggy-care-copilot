@@ -123,3 +123,12 @@ Reusable prediction functions are available in `src/predict.py`:
 - `load_model()`
 - `predict_one()`
 - `predict_batch()`
+
+
+## Final prediction pipeline verification
+
+The champion Logistic Regression model is stored in `models/model_v2.pkl` and registered in `models/model_registry.json`. The selected classification threshold is 0.5.
+
+The reusable `predict_one()` and `predict_batch()` functions are implemented in `src/predict.py`. Their outputs were verified to agree within 1e-9 across 20 orders, supporting consistent real-time and batch predictions.
+
+The fairness results above also highlight the need to monitor group-level recall, precision and risk share rather than using risk predictions as the sole basis for customer decisions.
