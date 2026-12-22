@@ -453,3 +453,18 @@ against the in-memory probabilities returned by `predict_batch`.
 - Batch prediction should use `predict_batch` for nightly screening of thousands of orders to identify potentially high-risk cases proactively.
 - Batch processing is substantially faster per order because it processes records together rather than repeatedly performing individual prediction calls.
 - Both modes produce matching probabilities within the required numerical tolerance.
+
+
+## Automated test verification
+
+Test command:
+`python -m unittest discover -s tests -v`
+
+All 5 automated tests passed:
+- Health endpoint response.
+- Invalid risk prediction payload rejection.
+- Empty ticket rejection.
+- Missing session ID rejection.
+- Single and batch prediction agreement across 20 orders within 1e-9 tolerance.
+
+Result: 5 tests passed, 0 failures.
