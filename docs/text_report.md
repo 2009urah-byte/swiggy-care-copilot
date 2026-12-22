@@ -272,3 +272,10 @@ Predicted category: **late_delivery**
 Confidence: **0.9124**
 
 The required prediction test passed.
+
+
+## Final integration summary
+
+The sentence-embedding MLP was selected as the final ticket classifier with a macro-F1 score of 0.9556. The model is saved at `models/ticket_mlp_v1.pt` and exposed through `classify_ticket(text)` in `src/text.py`.
+
+The classifier is integrated into the care workflow through the triage functionality. The required late-delivery prediction test returned the expected category with a confidence score of 0.9124.
