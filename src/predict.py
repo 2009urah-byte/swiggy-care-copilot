@@ -7,9 +7,30 @@ ROOT = Path(__file__).resolve().parent.parent
 MODEL_PATH = ROOT / "models" / "model_v2.pkl"
 
 
-def load_model(model_path=MODEL_PATH):
-    """Load the champion model bundle."""
-    return joblib.load(model_path)
+def load_model(version="v2"):
+    """Load v1 or v2 as a prediction-compatible model bundle."""
+    model_files = {
+        "v1": ROOT / "models" / "model_v1.pkl",
+        "v2": ROOT / "models" / "model_v2.pkl",
+        "model_v1": ROOT / "models" / "model_v1.pkl",
+        "model_v2": ROOT / "models" / "model_v2.pkl",
+    }
+
+    if version not in model_files:
+        raise ValueError("version must be 'v1' or 'v2'")
+
+    loaded = joblib.load(model_files[version])
+
+    if isinstance(loaded, dict):
+        return loaded
+
+    metadata = joblib.load(ROOT / "models" / "model_v2.pkl")
+    return {
+        "model": loaded,
+        "model_name": "Logistic Regression v1",
+        "feature_columns": metadata["feature_columns"],
+        "risk_threshold": 0.5,
+    }
 
 
 def _prepare_raw_orders(orders, bundle):

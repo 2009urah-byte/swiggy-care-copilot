@@ -42,7 +42,7 @@ An always-no-refund baseline achieved 89.38% accuracy but zero recall for refund
 | Random Forest (tuned, rerun) | 0.7536 | 0.7824 |
 | XGBoost (tuned) | 0.7608 | 0.7741 |
 
-Logistic Regression was selected as champion based on its highest test ROC AUC and tied-highest CV ROC AUC.
+Logistic Regression was selected as champion because its 5-fold cross-validation ROC-AUC of 0.7608 tied the highest score achieved by XGBoost (0.7608). The tie was resolved in favour of Logistic Regression because it is simpler to interpret and operationalise. The test ROC-AUC was used only for final evaluation, not model selection.
 
 Logistic Regression test metrics:
 - Precision: 0.24

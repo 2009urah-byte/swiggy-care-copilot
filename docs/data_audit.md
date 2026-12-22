@@ -54,15 +54,15 @@ duplicate order IDs.
 ## 4. High-value order flag
 
 The is_high_value_order column identifies order values outside the IQR fences.
-A total of {clean['is_high_value_order'].sum()} orders were flagged.
+A total of 410 orders were flagged.
 
 The IQR rule identifies statistical outliers; it does not imply that these
 orders are incorrect or should be removed.
 
 ## 5. Feature engineering decisions
 
-The feature-engineered dataset contains {features.shape[0]} rows and
-{features.shape[1]} columns.
+The feature-engineered dataset contains 4,000 rows and
+42 columns.
 
 ### Date features
 

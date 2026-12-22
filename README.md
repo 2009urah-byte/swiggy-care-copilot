@@ -1,3 +1,7 @@
+
+Part D refusal evaluation:
+- Out-of-scope questions correctly refused: 3/3.
+- In-scope questions incorrectly refused: 0.
 # Swiggy Care Copilot
 
 ## Overview
