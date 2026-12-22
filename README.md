@@ -1,8 +1,10 @@
 
-Part D refusal evaluation:
-- Out-of-scope questions correctly refused: 3/3.
-- In-scope questions incorrectly refused: 0.
-# Swiggy Care Copilot
+## Project Author
+
+**Name:** Umair Rahman Shaik
+
+**Student ID:** iitp_aiml_2604329
+
 
 ## Overview
 
