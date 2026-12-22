@@ -294,3 +294,10 @@ A single agent is appropriate for this capstone because the workflow has a small
 - Turn 12 recall results: [{"turn_number": 6, "text": "How do I change my registered mobile number?", "score": 0.5552093199831123}, {"turn_number": 11, "text": "Remind me which order I complained about and what is my name?", "score": 0.30589888381620584}]
 
 - Empty and malformed messages are validated before tool execution. Unknown well-formed IDs stop after the single order lookup.
+
+
+## Final integration note
+
+The care agent is exposed through the FastAPI `POST /ask` endpoint. Each request supplies a session ID so conversation memory remains associated with the relevant session. The agent can use order lookup, delivery-delay compensation, refund-risk prediction and policy retrieval tools to produce responses grounded in available order data and approved policy content.
+
+The scripted validation completed 12 conversation turns and passed all 8 scenarios. Memory recall was verified across turns, including recall of an earlier question and the order discussed in the conversation.
